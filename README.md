@@ -8,51 +8,6 @@ Los precios se muestran en **soles peruanos (PEN)**.
 > La administración se realiza desde la pestaña **Panel** de la app iOS, visible solo para
 > usuarios con rol `ADMIN`. La API administrativa también está documentada en Swagger.
 
-## Repositorio y clonación en macOS
-
-La **raíz del monorepo** es esta carpeta, `estiloTienda/`: aquí están `README.md`,
-`.gitignore`, `backend/` e `ios/`. Al crear el repositorio remoto, inicializa Git
-**dentro de `estiloTienda/`**, no en la carpeta que la contiene. El clon debe quedar así:
-
-```text
-estiloTienda/
-├── backend/
-├── ios/
-├── .gitignore
-└── README.md
-```
-
-`__MACOSX/` es una carpeta auxiliar generada al comprimir archivos en macOS; sus
-archivos `._*` guardan metadatos y no forman parte del proyecto. Está fuera de
-`estiloTienda/` y no debe subirse. Tampoco subas `.DS_Store` ni `backend/target/`:
-son archivos locales o resultados de compilación. El `.gitignore` de esta raíz
-excluye los que puedan aparecer dentro del repositorio.
-
-Para publicar por primera vez, desde la carpeta que contiene `estiloTienda/`:
-
-```bash
-cd estiloTienda
-git init
-git add .
-git status --short                # revisar antes de crear el commit
-git commit -m "Proyecto inicial"
-git branch -M main
-git remote add origin https://github.com/TU_USUARIO/estiloTienda.git
-git push -u origin main
-```
-
-En la Mac de destino:
-
-```bash
-git clone https://github.com/TU_USUARIO/estiloTienda.git
-cd estiloTienda
-```
-
-Los comandos de instalación que siguen parten de esta raíz. Para una guía breve
-de arranque y solución de problemas, consulta [INSTRUCCIONES.txt](INSTRUCCIONES.txt).
-
----
-
 ## Estructura
 
 ```
