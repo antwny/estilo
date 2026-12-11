@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+__MACOSX/
+
+# Backend
+backend/target/
+backend/.mvn/timing.properties
+*.log
+
+# iOS / Xcode
+ios/DerivedData/
+ios/build/
+ios/EstiloTienda.xcodeproj/xcuserdata/
+ios/EstiloTienda.xcodeproj/project.xcworkspace/xcuserdata/
+*.xcuserstate
+
+# Entorno
+.env
+.env.local
+.env.*.local

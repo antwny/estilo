@@ -1,0 +1,115 @@
+ESTILO TIENDA · GUÍA DE ARRANQUE EN MACOS
+========================================
+
+Esta guía parte de la raíz del repositorio: estiloTienda/. El README.md contiene
+la descripción funcional, las rutas de la API y los detalles del proyecto.
+
+1. PREPARAR EL REPOSITORIO
+-------------------------
+
+Clona el repositorio remoto y entra en su raíz:
+
+    git clone https://github.com/TU_USUARIO/estiloTienda.git
+    cd estiloTienda
+
+La raíz contiene backend/, ios/, README.md y .gitignore. La carpeta __MACOSX/
+que puede aparecer al extraer un ZIP es metadato del archivo comprimido: no se
+necesita en Git ni para ejecutar el proyecto. No copies backend/target/ desde
+otra computadora; Maven lo genera de nuevo.
+
+2. REQUISITOS EN LA MAC
+----------------------
+
+    - Xcode con un simulador de iOS 17 o superior
+    - XcodeGen (por ejemplo, brew install xcodegen)
+    - JDK 21 y Maven 3.9 o superior
+    - Docker Desktop para MySQL 8.4, o una instalación local de MySQL 8
+
+Comprueba las herramientas:
+
+    xcode-select -p
+    xcodebuild -version
+    xcodegen --version
+    java -version
+    mvn -version
+    docker compose version
+
+Si xcode-select apunta a CommandLineTools en vez de Xcode, selecciona Xcode
+en Xcode > Settings > Locations > Command Line Tools. También puedes usar
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer en la terminal.
+La ruta de Xcode puede variar según la instalación.
+
+Si Maven no encuentra Java 21:
+
+    export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+
+3. ARRANCAR MYSQL Y LA API
+-------------------------
+
+Desde estiloTienda/:
+
+    docker compose -f backend/docker-compose.yml up -d
+    mvn -f backend/pom.xml spring-boot:run
+
+Docker crea una base MySQL llamada estilo_tienda en localhost:3306, con usuario
+estilo y contraseña estilo123. Flyway aplica las migraciones V1, V2 y V3 en el
+primer arranque. La API queda en http://localhost:8080/api y Swagger UI en
+http://localhost:8080/swagger-ui.html.
+
+Si usas MySQL instalado localmente, crea la base y el usuario antes de iniciar
+Maven:
+
+    CREATE DATABASE estilo_tienda CHARACTER SET utf8mb4
+      COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'estilo'@'localhost' IDENTIFIED BY 'estilo123';
+    GRANT ALL PRIVILEGES ON estilo_tienda.* TO 'estilo'@'localhost';
+    FLUSH PRIVILEGES;
+
+La configuración se encuentra en backend/src/main/resources/application.yml.
+Puedes cambiar la conexión con DB_URL, DB_USER y DB_PASSWORD. Las credenciales
+incluidas son solo para desarrollo; cámbialas antes de publicar el servicio.
+
+4. ABRIR LA APP IOS
+------------------
+
+En otra terminal, desde estiloTienda/:
+
+    cd ios
+    xcodegen generate
+    open EstiloTienda.xcodeproj
+
+Selecciona un simulador de iPhone y ejecuta el esquema EstiloTienda. El
+simulador usa la API local en http://localhost:8080/api. Para un iPhone físico,
+configura API_BASE_URL con la IP local de la Mac y permite esa conexión en ATS,
+o usa HTTPS; consulta el README.md.
+
+El archivo ios/project.yml es la fuente de configuración de XcodeGen. El
+proyecto ios/EstiloTienda.xcodeproj también está incluido, pero se puede
+regenerar. Si modificas project.yml, ejecuta xcodegen generate otra vez.
+
+5. COMPROBAR Y DETENER
+---------------------
+
+Desde la raíz del repositorio:
+
+    curl http://localhost:8080/api/categorias
+    mvn -f backend/pom.xml test
+    docker compose -f backend/docker-compose.yml down
+
+Los tests usan H2 y no requieren MySQL. El comando down detiene los contenedores
+sin eliminar los datos; el volumen de Docker conserva la base.
+
+6. PROBLEMAS FRECUENTES
+----------------------
+
+    - Puerto 3306 ocupado: detén otro MySQL o cambia el puerto del servicio
+      mysql en backend/docker-compose.yml y ajusta DB_URL.
+    - Puerto 8080 ocupado: define PORT para la API y actualiza API_BASE_URL
+      de iOS con el mismo puerto.
+    - Xcode no encuentra un simulador: instala el runtime de iOS desde
+      Xcode > Settings > Platforms.
+    - La app no conecta: verifica que curl responda y que la URL de la API
+      apunte a la máquina correcta. localhost funciona en el simulador.
+
+Las cuentas de prueba, el comportamiento del pago simulado y las precauciones
+para producción están documentados en README.md.
