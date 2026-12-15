@@ -8,10 +8,14 @@ Los precios se muestran en **soles peruanos (PEN)**.
 > La administración se realiza desde la pestaña **Panel** de la app iOS, visible solo para
 > usuarios con rol `ADMIN`. La API administrativa también está documentada en Swagger.
 
+> **Esta Mac:** el proyecto ya está instalado y funcionando con MySQL local (sin Docker).
+> Para el estado actual, los comandos exactos y la solución de problemas, usá
+> [`INSTRUCCIONES.txt`](INSTRUCCIONES.txt). Este README queda como referencia completa.
+
 ## Estructura
 
 ```
-estiloTienda/
+estilo-main/
 ├── backend/                     API REST (Spring Boot 3.5.5 · Java 21)
 │   ├── src/main/java/com/estilotienda/api/
 │   │   ├── dominio/             Entidades JPA (tablas en español)
@@ -54,12 +58,16 @@ estiloTienda/
 
 - JDK 21
 - Maven 3.9+
-- Docker Desktop (recomendado) o MySQL 8 instalado localmente
-- En macOS, instalar las herramientas de línea de comandos de Xcode (`xcode-select --install`) si faltan
+- Docker Desktop (recomendado en general) o MySQL 8 instalado localmente
+- En macOS, Xcode si se va a ejecutar la app iOS; las herramientas de línea de comandos no alcanzan para `xcodebuild`
+
+> **En esta Mac** ya están instalados Java 21, Maven, MySQL 8.4 vía Homebrew, Xcode 26.3 y
+> XcodeGen. Docker no está instalado: la base de datos corre como servicio local.
+> Los pasos concretos están en [`INSTRUCCIONES.txt`](INSTRUCCIONES.txt).
 
 ### 2. Base de datos
 
-**Opción A — Docker (recomendado):**
+**Opción A — Docker:**
 
 ```bash
 docker compose -f backend/docker-compose.yml up -d
@@ -71,7 +79,14 @@ Levanta MySQL en `localhost:3306` con:
 - Usuario: `estilo`
 - Contraseña: `estilo123`
 
-**Opción B — MySQL local:**
+**Opción B — MySQL local (Homebrew en macOS):**
+
+```bash
+brew install mysql@8.4
+brew services start mysql@8.4
+```
+
+Luego creá la base y el usuario (una sola vez):
 
 ```sql
 CREATE DATABASE estilo_tienda CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
@@ -80,14 +95,25 @@ GRANT ALL PRIVILEGES ON estilo_tienda.* TO 'estilo'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
+`mysql@8.4` es *keg-only*: usá `/opt/homebrew/opt/mysql@8.4/bin/mysql` o agregá esa
+carpeta al `PATH`.
+
 Flyway crea las tablas y carga los datos iniciales en el primer arranque.
 
 ### 3. Ejecutar la API
 
 ```bash
-export JAVA_HOME=$(/usr/libexec/java_home -v 21)  # macOS; omitir si Java 21 ya está activo
+# macOS con Homebrew (esta Mac):
+export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+
+# Si el JDK 21 está instalado en /Library/Java/JavaVirtualMachines:
+# export JAVA_HOME=$(/usr/libexec/java_home -v 21)
+
 mvn -f backend/pom.xml spring-boot:run
 ```
+
+> Maven puede tener otro JDK configurado por defecto (en esta Mac usa Java 27).
+> Exportá `JAVA_HOME` antes de arrancar para compilar con Java 21.
 
 La API queda disponible en `http://localhost:8080/api`.
 
@@ -169,6 +195,14 @@ Las tablas y columnas están en español: `usuarios`, `categorias`, `productos`,
 
 Órdenes disponibles: `relevancia`, `nuevos`, `precio_asc`, `precio_desc`, `mejor_valorados`.
 
+Ejemplo de login (el campo se llama `email`):
+
+```bash
+curl -X POST http://localhost:8080/api/auth/login \
+  -H 'Content-Type: application/json' \
+  -d '{"email":"lucia@demo.com","contrasena":"Demo123!"}'
+```
+
 ### Requieren JWT (`Authorization: Bearer <token>`)
 
 | Método | Ruta | Descripción |
@@ -238,8 +272,17 @@ Stripe o MercadoPago sin modificar los controladores.
 
 ### Requisitos
 
-- macOS con **Xcode 15 o superior** (iOS 17 SDK)
+- macOS con **Xcode 15 o superior** (iOS 17 SDK; en esta Mac hay Xcode 26.3)
 - [XcodeGen](https://github.com/yonaskolb/XcodeGen) (`brew install xcodegen`)
+
+Si `xcodebuild` o `simctl` responden que no encuentran Xcode, seleccioná la app en
+**Xcode > Settings > Locations > Command Line Tools** o ejecutá una sola vez:
+
+```bash
+sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+```
+
+Como alternativa temporal por terminal: `export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`.
 
 ### Generar y abrir
 
