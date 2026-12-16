@@ -1,3 +1,4 @@
+// Traduce operaciones del negocio a rutas HTTP usando los métodos genéricos de APIClient.
 import Foundation
 
 extension APIClient {

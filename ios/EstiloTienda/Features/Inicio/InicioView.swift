@@ -1,3 +1,4 @@
+// Pantalla inicial que solicita categorías y productos destacados o recientes.
 import SwiftUI
 
 struct InicioView: View {

@@ -1,3 +1,4 @@
+// Configuración y formatos compartidos: URL de la API, fechas y moneda.
 import Foundation
 
 enum AppConfig {

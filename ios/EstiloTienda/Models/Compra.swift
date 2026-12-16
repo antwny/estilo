@@ -1,3 +1,4 @@
+// Modelos de carrito, direcciones y pedidos que representan respuestas de la API.
 import Foundation
 
 // MARK: - Carrito

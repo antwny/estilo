@@ -1,9 +1,11 @@
 import SwiftUI
 import UIKit
 
+// @main es el punto de entrada, equivalente al main de Java.
 @main
 struct EstiloTiendaApp: App {
 
+    // @State mantiene viva una sola instancia del estado durante la vida de la app.
     @State private var app = AppState()
 
     init() {
@@ -34,10 +36,12 @@ struct EstiloTiendaApp: App {
     var body: some Scene {
         WindowGroup {
             RootView()
+                // Las vistas hijas leen esta instancia mediante @Environment(AppState.self).
                 .environment(app)
                 .preferredColorScheme(.light)
                 .tint(Tema.terracota)
                 .task {
+                    // .task ejecuta trabajo async al aparecer la escena.
                     await app.restaurarSesion()
                 }
         }

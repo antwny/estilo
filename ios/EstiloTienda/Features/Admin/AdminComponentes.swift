@@ -1,3 +1,4 @@
+// Controles compartidos entre las pantallas del panel administrativo.
 import SwiftUI
 
 // MARK: - Piezas compartidas del panel

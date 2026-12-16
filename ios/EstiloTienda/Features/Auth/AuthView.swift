@@ -1,3 +1,4 @@
+// Formulario de inicio de sesión y registro; delega la sesión compartida a AppState.
 import SwiftUI
 
 struct AuthView: View {

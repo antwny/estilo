@@ -1,3 +1,4 @@
+// Presenta los datos de un pedido ya creado.
 import SwiftUI
 
 struct PedidoDetalleView: View {

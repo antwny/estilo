@@ -1,3 +1,4 @@
+// Formulario de cambio de contraseña para la sesión autenticada.
 import SwiftUI
 
 struct CambiarContrasenaView: View {

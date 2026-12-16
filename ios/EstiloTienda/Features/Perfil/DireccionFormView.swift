@@ -1,3 +1,4 @@
+// Formulario de dirección que entrega el resultado mediante un closure.
 import SwiftUI
 
 struct DireccionFormView: View {

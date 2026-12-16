@@ -1,3 +1,4 @@
+// Listado y detalle de pedidos para la persona administradora.
 import SwiftUI
 
 struct AdminPedidosView: View {

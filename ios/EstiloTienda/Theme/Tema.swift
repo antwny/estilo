@@ -1,3 +1,4 @@
+// Colores, tipografía y estilos comunes para mantener una interfaz consistente.
 import SwiftUI
 
 enum Tema {

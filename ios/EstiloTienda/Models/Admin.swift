@@ -1,3 +1,4 @@
+// DTOs del panel administrativo; Codable conecta estas estructuras con JSON.
 import Foundation
 
 // MARK: - Panel de administración

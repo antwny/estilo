@@ -1,3 +1,4 @@
+// Lista los pedidos del usuario y abre su detalle.
 import SwiftUI
 
 struct PedidosView: View {

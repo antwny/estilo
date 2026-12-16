@@ -1,3 +1,4 @@
+// Edita los datos visibles del usuario y actualiza el perfil compartido.
 import SwiftUI
 
 struct EditarPerfilView: View {

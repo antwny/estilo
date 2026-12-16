@@ -4,12 +4,15 @@ struct CheckoutView: View {
 
     @Environment(AppState.self) private var app
 
+    // () -> Void es una función recibida como parámetro, parecida a un callback en Java.
     private let alConfirmarCompra: () -> Void
 
+    // @escaping indica que el callback se conserva para ejecutarlo más adelante.
     init(alConfirmarCompra: @escaping () -> Void = {}) {
         self.alConfirmarCompra = alConfirmarCompra
     }
 
+    // Los @State pertenecen solo a esta pantalla; los datos compartidos viven en AppState.
     @State private var carrito: Carrito?
     @State private var direcciones: [Direccion] = []
     @State private var direccionSeleccionada: Direccion?
@@ -23,6 +26,7 @@ struct CheckoutView: View {
 
     var body: some View {
         Group {
+            // if let abre el Optional: muestra la confirmación solo si existe un pedido.
             if let pedidoCreado {
                 PedidoConfirmadoView(pedido: pedidoCreado)
             } else if cargando && carrito == nil {

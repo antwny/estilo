@@ -2,12 +2,14 @@ import Foundation
 
 // MARK: - Usuario y autenticación
 
+// Codable equivale a serializar/deserializar JSON; Identifiable aporta id para ForEach.
+// Hashable permite usar el valor en colecciones y navegación que requieren identidad.
 struct Usuario: Codable, Identifiable, Hashable {
     let id: Int
     var nombre: String
     var apellido: String
     var email: String
-    var telefono: String?
+    var telefono: String? // Optional: puede venir nil desde la API.
     let rol: String
 
     var nombreCompleto: String { "\(nombre) \(apellido)" }
@@ -26,6 +28,7 @@ struct AuthRespuesta: Codable {
     let usuario: Usuario
 }
 
+// Los Request solo se codifican hacia JSON; no necesitan Decodable.
 struct LoginRequest: Encodable {
     let email: String
     let contrasena: String
@@ -113,6 +116,7 @@ struct ProductoDetalle: Codable, Identifiable, Hashable {
     }
 }
 
+// Genérico como Pagina<T> en Java: sirve para páginas de Producto u otro DTO.
 struct Pagina<T: Codable>: Codable {
     let contenido: [T]
     let pagina: Int

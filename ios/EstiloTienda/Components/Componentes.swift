@@ -1,3 +1,4 @@
+// Piezas visuales reutilizables; reciben datos y closures, sin manejar la sesión.
 import SwiftUI
 
 struct ImagenRemota: View {

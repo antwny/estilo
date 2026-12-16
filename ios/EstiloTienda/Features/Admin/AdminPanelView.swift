@@ -1,3 +1,4 @@
+// Vista de indicadores del administrador; carga datos y muestra estados de espera o error.
 import Charts
 import SwiftUI
 

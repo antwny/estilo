@@ -1,3 +1,4 @@
+// Gestiona las direcciones de envío del usuario.
 import SwiftUI
 
 struct MisDireccionesView: View {

@@ -1,3 +1,4 @@
+// Muestra un producto, sus imágenes y acciones como carrito y favoritos.
 import SwiftUI
 
 struct ProductoDetalleView: View {

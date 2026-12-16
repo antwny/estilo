@@ -2,9 +2,12 @@ import SwiftUI
 
 struct RootView: View {
 
+    // @Environment obtiene la misma instancia inyectada en EstiloTiendaApp.
     @Environment(AppState.self) private var app
 
     var body: some View {
+        // @Bindable crea Binding para propiedades de @Observable; $estado.tab
+        // permite que TabView escriba la pestaña elegida en AppState.
         @Bindable var estado = app
 
         ZStack {
@@ -21,6 +24,8 @@ struct RootView: View {
                         .tabItem { Label("Buscar", systemImage: "magnifyingglass") }
                         .tag(TabPrincipal.buscar)
 
+                    // SwiftUI describe la pantalla según el estado actual; este bloque
+                    // intercambia la pestaña de favoritos por la del panel administrativo.
                     if app.esAdmin {
                         AdminPanelView()
                             .tabItem { Label("Panel", systemImage: "chart.bar.xaxis") }
@@ -58,6 +63,7 @@ struct RootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.35), value: app.cargandoSesion)
+        // El Binding abre o cierra la hoja al cambiar mostrarAuth.
         .sheet(isPresented: $estado.mostrarAuth) {
             AuthView(modoInicial: app.modoAuth)
                 .environment(app)

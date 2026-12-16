@@ -1,3 +1,4 @@
+// Formulario de producto: el estado local reúne los campos antes de enviarlos a la API.
 import SwiftUI
 
 struct AdminProductoFormView: View {

@@ -1,3 +1,4 @@
+// Controles de formulario reutilizables: las pantallas les pasan valores y acciones.
 import SwiftUI
 import UIKit
 

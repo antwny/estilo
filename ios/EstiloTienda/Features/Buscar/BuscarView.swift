@@ -2,6 +2,7 @@ import SwiftUI
 
 struct BuscarView: View {
 
+    // @State almacena datos locales de la pantalla y la vuelve a dibujar al cambiarlos.
     @State private var texto = ""
     @State private var resultados: [Producto] = []
     @State private var recomendados: [Producto] = []
@@ -37,6 +38,7 @@ struct BuscarView: View {
                     await cargarRecomendados()
                 }
             }
+            // Al cambiar texto, SwiftUI cancela la tarea anterior e inicia otra.
             .task(id: texto) {
                 await buscarConDebounce()
             }
@@ -135,6 +137,7 @@ struct BuscarView: View {
         cargandoRecomendados = false
     }
 
+    // Debounce evita una solicitud HTTP por cada tecla pulsada.
     private func buscarConDebounce(espera: Bool = true) async {
         let consulta = texto.trimmingCharacters(in: .whitespacesAndNewlines)
 
@@ -153,6 +156,7 @@ struct BuscarView: View {
             }
         }
 
+        // Una búsqueda cancelada no debe sobrescribir resultados más recientes.
         guard !Task.isCancelled else { return }
 
         buscando = true

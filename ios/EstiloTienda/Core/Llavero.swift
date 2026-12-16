@@ -1,6 +1,8 @@
 import Foundation
 import Security
 
+// En vez de guardar el JWT en UserDefaults, se usa Keychain de iOS.
+// Los métodos son static: no hace falta crear una instancia de Llavero.
 enum Llavero {
 
     private static let servicio = "com.estilotienda.app"
@@ -13,6 +15,8 @@ enum Llavero {
             kSecAttrService as String: servicio,
             kSecAttrAccount as String: clave
         ]
+        // Keychain distingue cada registro por clase, servicio y cuenta.
+        // Se elimina el registro anterior para reemplazar su valor.
         SecItemDelete(consulta as CFDictionary)
 
         var nuevo = consulta
@@ -31,6 +35,7 @@ enum Llavero {
         ]
 
         var resultado: CFTypeRef?
+        // &resultado permite que Security escriba el dato hallado en esta variable.
         let estado = SecItemCopyMatching(consulta as CFDictionary, &resultado)
         guard estado == errSecSuccess,
               let datos = resultado as? Data,

@@ -1,3 +1,4 @@
+// Explora productos de una categoría y navega hacia el detalle.
 import SwiftUI
 
 struct CatalogoView: View {

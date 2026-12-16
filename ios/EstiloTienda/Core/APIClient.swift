@@ -45,6 +45,7 @@ enum APIError: LocalizedError {
     }
 }
 
+// Equivale al cliente REST compartido: concentra URLSession, JSON y errores HTTP.
 final class APIClient {
 
     static let shared = APIClient()
@@ -70,6 +71,7 @@ final class APIClient {
     // MARK: - Solicitudes
 
     func obtener<T: Decodable>(_ ruta: String, parametros: [URLQueryItem] = []) async throws -> T {
+        // T es el tipo esperado por la llamada; Decodable permite crear T desde JSON.
         try await solicitar(ruta: ruta, metodo: .get, parametros: parametros, cuerpo: nil)
     }
 
@@ -78,6 +80,7 @@ final class APIClient {
         metodo: MetodoHTTP = .post,
         cuerpo: Cuerpo
     ) async throws -> T {
+        // Encodable convierte el DTO de solicitud a JSON; throws propaga errores.
         let datos = try encoder.encode(cuerpo)
         return try await solicitar(ruta: ruta, metodo: metodo, parametros: [], cuerpo: datos)
     }
@@ -104,6 +107,7 @@ final class APIClient {
             componentes?.queryItems = parametros
         }
 
+        // guard corta la ejecución si falla; después de él, url ya no es Optional.
         guard let url = componentes?.url else {
             throw APIError.urlInvalida
         }
@@ -112,6 +116,7 @@ final class APIClient {
         solicitud.httpMethod = metodo.rawValue
         solicitud.setValue("application/json", forHTTPHeaderField: "Accept")
 
+        // if let abre el Optional solo cuando hay cuerpo para enviar.
         if let cuerpo {
             solicitud.setValue("application/json", forHTTPHeaderField: "Content-Type")
             solicitud.httpBody = cuerpo
@@ -122,6 +127,7 @@ final class APIClient {
 
         let datos: Data
         let respuesta: URLResponse
+        // await suspende esta tarea mientras llega la respuesta, sin bloquear la UI.
         do {
             (datos, respuesta) = try await session.data(for: solicitud)
         } catch {
@@ -132,6 +138,7 @@ final class APIClient {
             throw APIError.respuestaInvalida
         }
 
+        // Primero se comprueba el estado HTTP; solo una respuesta 2xx se decodifica como T.
         if (200...299).contains(http.statusCode) {
             if datos.isEmpty, let vacio = Vacio() as? T {
                 return vacio

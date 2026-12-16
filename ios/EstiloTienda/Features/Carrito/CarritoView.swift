@@ -1,3 +1,4 @@
+// Presenta el carrito obtenido de la API y conecta sus acciones con el checkout.
 import SwiftUI
 
 struct CarritoView: View {

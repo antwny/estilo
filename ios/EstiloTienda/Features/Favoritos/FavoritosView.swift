@@ -1,3 +1,4 @@
+// Consulta y presenta los productos guardados como favoritos.
 import SwiftUI
 
 struct FavoritosView: View {

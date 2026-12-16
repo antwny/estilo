@@ -1,3 +1,4 @@
+// Muestra el perfil o la entrada a autenticación según AppState.
 import SwiftUI
 
 struct PerfilView: View {

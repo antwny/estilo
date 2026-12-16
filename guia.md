@@ -120,6 +120,23 @@ func confirmar() async {
 
 **`Codable`.** Un modelo que implementa `Decodable` puede construirse desde JSON; uno que implementa `Encodable` puede enviarse como JSON. `Codable` combina ambos. `APIClient` usa un `JSONEncoder` para los cuerpos de petición y un `JSONDecoder` para las respuestas. Los nombres de campos del servidor deben coincidir con los modelos o tener una conversión explícita. `AppConfig.swift` define además una estrategia personalizada para interpretar fechas, porque las fechas de Java pueden llegar con distintos formatos de fracciones de segundo y sin zona horaria explícita.
 
+### Si ya conoces Java: equivalencias para leer esta app
+
+| Java | Swift en este proyecto | Dónde verlo |
+|---|---|---|
+| `public static void main` | `@main` y `App` | `App/EstiloTiendaApp.swift` |
+| Objeto compartido de estado | `@Observable final class AppState` | `App/AppState.swift` |
+| `null` y comprobación previa | `Usuario?`, `if let`, `guard let` | `AppState.usuario` y `APIClient.solicitar` |
+| DTO para JSON | `struct` con `Codable`, `Encodable` o `Decodable` | `Models/Catalogo.swift` |
+| `CompletableFuture` o trabajo asíncrono | `async`, `await` y `Task` | `APIClient.solicitar`, `BuscarView` |
+| Excepción declarada y propagada | `throws`, `try` y `do/catch` | `APIClient` y `CheckoutView` |
+| Callback o interfaz funcional | Cierre `() -> Void` | `CheckoutView.alConfirmarCompra` |
+| Clase genérica `Pagina<T>` | `struct Pagina<T: Codable>` | `Models/Catalogo.swift` |
+
+**Tres diferencias que conviene practicar en el código.** Una `struct` se copia por valor; una `class` comparte identidad. `body` no es un método que dibuja una vez: declara la vista para el estado actual y SwiftUI la vuelve a evaluar. `$estado.tab` es un `Binding`, es decir, una vía de lectura y escritura entre `TabView` y `AppState`; `estado.tab` solo lee o asigna directamente.
+
+**Ejercicio de lectura.** Sigue este recorrido con el editor abierto: `EstiloTiendaApp` crea e inyecta `AppState`; `RootView` obtiene ese estado con `@Environment`; `BuscarView` inicia una tarea al cambiar el texto; `APIClient+Endpoints.productos` elige la ruta; `APIClient.solicitar` envía HTTP y decodifica una `Pagina<Producto>`; la vista asigna `respuesta.contenido` a `@State` y SwiftUI actualiza la cuadrícula. En cada paso identifica qué valor es `Optional`, dónde puede lanzarse un error y qué tarea puede cancelarse.
+
 ### ¿Qué aporta SwiftUI?
 
 SwiftUI describe la interfaz de manera declarativa. En vez de decir «crea un botón, ubícalo, luego cambia su texto», una vista declara cómo debe verse según sus datos. Si `cargando` es verdadero, puede mostrar un `ProgressView`; cuando llegan productos, muestra la lista. Los modificadores como `.task`, `.sheet`, `.tint` y `.badge` transforman o conectan el comportamiento de la vista. `TabView` en `RootView` arma la navegación principal; las vistas de cada funcionalidad están en `Features/`.

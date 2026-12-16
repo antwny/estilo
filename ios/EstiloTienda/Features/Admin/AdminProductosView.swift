@@ -1,3 +1,4 @@
+// Listado administrativo de productos y entrada a sus acciones de edición.
 import SwiftUI
 
 struct AdminProductosView: View {
