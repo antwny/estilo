@@ -2,13 +2,9 @@ import Foundation
 
 enum AppConfig {
 
-    /// Valores de referencia para los textos de envío de la app.
-    /// El carrito y los pedidos siempre usan los importes que devuelve la API.
     static let costoEnvio: Decimal = 12
     static let envioGratisDesde: Decimal = 199
 
-    /// URL base de la API. Se puede cambiar aquí, en el Info.plist (API_BASE_URL)
-    /// o con la variable de entorno API_BASE_URL del esquema de Xcode.
     static var baseURL: URL {
         if let valor = ProcessInfo.processInfo.environment["API_BASE_URL"],
            let url = URL(string: valor) {
@@ -36,7 +32,6 @@ enum FechasAPI {
         return formateador
     }()
 
-    /// El backend envía LocalDateTime (UTC, sin zona horaria).
     private static let localConMicrosegundos: DateFormatter = {
         let formateador = DateFormatter()
         formateador.locale = Locale(identifier: "en_US_POSIX")

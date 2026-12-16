@@ -99,7 +99,6 @@ struct AdminProductosView: View {
         }
     }
 
-    // MARK: - Contenido
 
     private var contenido: some View {
         ScrollView {
@@ -290,7 +289,6 @@ struct AdminProductosView: View {
         .opacity(actualizandoId == producto.id ? 0.6 : 1)
     }
 
-    // MARK: - Datos
 
     private func cargarCategorias() async {
         guard categorias.isEmpty else { return }

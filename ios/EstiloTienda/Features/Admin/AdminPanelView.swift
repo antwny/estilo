@@ -49,7 +49,6 @@ struct AdminPanelView: View {
         }
     }
 
-    // MARK: - Contenido
 
     private func contenido(_ resumen: ResumenAdmin) -> some View {
         ScrollView {
@@ -356,7 +355,6 @@ struct AdminPanelView: View {
         .padding(.top, 8)
     }
 
-    // MARK: - Datos
 
     private func detalleVariacion(_ resumen: ResumenAdmin) -> String {
         guard let variacion = resumen.variacionSemanal else {

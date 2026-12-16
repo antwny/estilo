@@ -2,7 +2,6 @@ import Foundation
 
 extension APIClient {
 
-    // MARK: - Autenticación
 
     func iniciarSesion(email: String, contrasena: String) async throws -> AuthRespuesta {
         try await enviar("auth/login", cuerpo: LoginRequest(email: email, contrasena: contrasena))
@@ -36,7 +35,6 @@ extension APIClient {
         ))
     }
 
-    // MARK: - Catálogo
 
     func categorias() async throws -> [Categoria] {
         try await obtener("categorias")
@@ -90,7 +88,6 @@ extension APIClient {
         ))
     }
 
-    // MARK: - Favoritos
 
     func favoritos() async throws -> FavoritosRespuesta {
         try await obtener("favoritos")
@@ -100,7 +97,6 @@ extension APIClient {
         try await enviarSinCuerpo("favoritos/\(productoId)", metodo: .post)
     }
 
-    // MARK: - Carrito
 
     func carrito() async throws -> Carrito {
         try await obtener("carrito")
@@ -125,7 +121,6 @@ extension APIClient {
         try await eliminar("carrito")
     }
 
-    // MARK: - Direcciones
 
     func direcciones() async throws -> [Direccion] {
         try await obtener("direcciones")
@@ -143,7 +138,6 @@ extension APIClient {
         try await eliminar("direcciones/\(id)")
     }
 
-    // MARK: - Pedidos
 
     func crearPedido(direccionId: Int, metodoPago: MetodoPago, notas: String?) async throws -> Pedido {
         try await enviar("pedidos", cuerpo: CrearPedidoRequest(
@@ -168,7 +162,6 @@ extension APIClient {
         try await enviarSinCuerpo("pedidos/\(id)/cancelar", metodo: .post)
     }
 
-    // MARK: - Administración
 
     func resumenAdmin() async throws -> ResumenAdmin {
         try await obtener("admin/resumen")

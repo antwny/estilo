@@ -28,12 +28,10 @@ enum Tema {
         .custom(fuenteNegrita, size: tamano)
     }
 
-    /// Fuente de texto principal, con tamaño dinámico según el estilo semántico.
     static func texto(_ estilo: Font.TextStyle, peso: Font.Weight = .regular) -> Font {
         .custom(nombreFuente(peso), size: tamanoBase(estilo), relativeTo: estilo)
     }
 
-    /// Fuente con tamaño fijo para piezas gráficas o etiquetas muy compactas.
     static func fija(_ tamano: CGFloat, peso: Font.Weight = .regular) -> Font {
         .custom(nombreFuente(peso), size: tamano)
     }

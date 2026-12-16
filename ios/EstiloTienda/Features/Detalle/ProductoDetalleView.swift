@@ -64,7 +64,6 @@ struct ProductoDetalleView: View {
         .animation(.spring(duration: 0.35), value: mensaje)
     }
 
-    // MARK: - Contenido
 
     private func contenido(_ producto: ProductoDetalle) -> some View {
         ScrollView {
@@ -268,7 +267,6 @@ struct ProductoDetalleView: View {
         }
     }
 
-    // MARK: - Barra de compra
 
     private func barraCompra(_ producto: ProductoDetalle) -> some View {
         VStack(spacing: 12) {
@@ -323,7 +321,6 @@ struct ProductoDetalleView: View {
         }
     }
 
-    // MARK: - Acciones
 
     private func agregar(_ producto: ProductoDetalle) async {
         guard app.requiereSesion() else { return }

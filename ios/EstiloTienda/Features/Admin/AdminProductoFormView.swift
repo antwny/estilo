@@ -90,7 +90,6 @@ struct AdminProductoFormView: View {
         }
     }
 
-    // MARK: - Secciones
 
     private var encabezado: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -306,7 +305,6 @@ struct AdminProductoFormView: View {
         .tarjetaBlanca(radio: 20)
     }
 
-    // MARK: - Acciones
 
     private func cargarCategoriasSiHaceFalta() async {
         guard categorias.isEmpty else { return }
@@ -402,7 +400,6 @@ struct AdminProductoFormView: View {
         }
     }
 
-    // MARK: - Formatos
 
     private static func textoDecimal(_ valor: Decimal?) -> String {
         guard let valor else { return "" }

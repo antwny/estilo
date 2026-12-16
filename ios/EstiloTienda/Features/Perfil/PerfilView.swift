@@ -36,7 +36,6 @@ struct PerfilView: View {
         }
     }
 
-    // MARK: - Con sesión
 
     private func contenido(_ usuario: Usuario) -> some View {
         ScrollView {
@@ -241,7 +240,6 @@ struct PerfilView: View {
         .padding(.top, 6)
     }
 
-    // MARK: - Invitado
 
     private var invitado: some View {
         ScrollView {

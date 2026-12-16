@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - Panel de administración
 
 struct ResumenAdmin: Codable {
     let ventasTotales: Decimal
@@ -85,7 +84,6 @@ struct ProductoEstadoInput: Encodable {
     let activo: Bool
 }
 
-// MARK: - Presentación del panel
 
 extension EstadoPedido {
     var colorAdmin: String {

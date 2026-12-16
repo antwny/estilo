@@ -67,7 +67,6 @@ final class APIClient {
         self.encoder.keyEncodingStrategy = .useDefaultKeys
     }
 
-    // MARK: - Solicitudes
 
     func obtener<T: Decodable>(_ ruta: String, parametros: [URLQueryItem] = []) async throws -> T {
         try await solicitar(ruta: ruta, metodo: .get, parametros: parametros, cuerpo: nil)

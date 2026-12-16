@@ -80,7 +80,6 @@ public class PedidoService {
                 ? MetodoPago.TARJETA_SIMULADA
                 : solicitud.metodoPago();
 
-        // Bloqueamos los productos en orden de id para evitar interbloqueos.
         Map<Long, Producto> productosBloqueados = new HashMap<>();
         List<Long> productoIds = carrito.stream()
                 .map(item -> item.getProducto().getId())

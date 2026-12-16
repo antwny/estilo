@@ -53,7 +53,6 @@ struct AdminPedidosView: View {
         }
     }
 
-    // MARK: - Contenido
 
     private var contenido: some View {
         ScrollView {
@@ -143,7 +142,6 @@ struct AdminPedidosView: View {
         }
     }
 
-    // MARK: - Datos
 
     private func cargarConDebounce() async {
         if !busqueda.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
@@ -226,7 +224,6 @@ struct AdminPedidosView: View {
     }
 }
 
-// MARK: - Detalle
 
 struct AdminPedidoDetalleView: View {
 
@@ -289,7 +286,6 @@ struct AdminPedidoDetalleView: View {
         }
     }
 
-    // MARK: - Contenido
 
     private func contenido(_ pedido: Pedido) -> some View {
         ScrollView {
@@ -657,7 +653,6 @@ struct AdminPedidoDetalleView: View {
         .tarjetaBlanca(radio: 20)
     }
 
-    // MARK: - Datos
 
     private func estadosDisponibles(pedido: Pedido) -> [EstadoPedido] {
         EstadoPedido.allCases.filter { estado in

@@ -58,7 +58,6 @@ struct CheckoutView: View {
         }
     }
 
-    // MARK: - Formulario
 
     private var formulario: some View {
         ScrollView {
@@ -387,7 +386,6 @@ struct CheckoutView: View {
         }
     }
 
-    // MARK: - Acciones
 
     private func cargar() async {
         cargando = true

@@ -149,7 +149,6 @@ public class ProductoService {
                     condiciones.add(cb.lessThanOrEqualTo(root.get("stock"), UMBRAL_STOCK_BAJO));
                 }
                 default -> {
-                    // "todos" no agrega filtros de estado.
                 }
             }
 

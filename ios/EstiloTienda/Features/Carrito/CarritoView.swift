@@ -87,7 +87,6 @@ struct CarritoView: View {
         }
     }
 
-    // MARK: - Estados
 
     private var invitado: some View {
         EstadoVacioView(
@@ -111,7 +110,6 @@ struct CarritoView: View {
         }
     }
 
-    // MARK: - Contenido
 
     private func contenido(_ carrito: Carrito) -> some View {
         ScrollView {
@@ -270,7 +268,6 @@ struct CarritoView: View {
         .tarjetaBlanca()
     }
 
-    // MARK: - Acciones
 
     private func cargar() async {
         guard app.autenticado, !cargando else { return }

@@ -46,7 +46,6 @@ struct BuscarView: View {
         }
     }
 
-    // MARK: - Sin búsqueda
 
     private var contenidoExplorar: some View {
         VStack(alignment: .leading, spacing: 24) {
@@ -90,7 +89,6 @@ struct BuscarView: View {
         }
     }
 
-    // MARK: - Con búsqueda
 
     @ViewBuilder
     private var contenidoResultados: some View {
@@ -122,7 +120,6 @@ struct BuscarView: View {
         }
     }
 
-    // MARK: - Datos
 
     private func cargarRecomendados() async {
         cargandoRecomendados = true
@@ -171,7 +168,6 @@ struct BuscarView: View {
     }
 }
 
-/// Layout simple de chips que se acomoda en varias líneas.
 struct FlowLayoutSugerencias: View {
     let textos: [String]
     let alTocar: (String) -> Void

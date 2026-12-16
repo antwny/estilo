@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - Usuario y autenticación
 
 struct Usuario: Codable, Identifiable, Hashable {
     let id: Int
@@ -53,7 +52,6 @@ struct MensajeRespuesta: Codable {
     let mensaje: String
 }
 
-// MARK: - Catálogo
 
 struct Categoria: Codable, Identifiable, Hashable {
     let id: Int

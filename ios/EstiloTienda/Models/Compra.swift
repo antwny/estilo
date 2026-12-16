@@ -1,6 +1,5 @@
 import Foundation
 
-// MARK: - Carrito
 
 struct Carrito: Codable {
     let items: [ItemCarrito]
@@ -51,7 +50,6 @@ struct CantidadRequest: Encodable {
     let cantidad: Int
 }
 
-// MARK: - Direcciones
 
 struct Direccion: Codable, Identifiable, Hashable {
     let id: Int
@@ -136,7 +134,6 @@ struct DireccionInput: Encodable {
     }
 }
 
-// MARK: - Pedidos
 
 enum EstadoPedido: String, Codable, CaseIterable {
     case pendiente = "PENDIENTE"

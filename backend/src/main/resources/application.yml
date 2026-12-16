@@ -34,7 +34,6 @@ server:
 
 app:
   jwt:
-    # En producción definí JWT_SECRET con un secreto base64 de al menos 32 bytes.
     secret: ${JWT_SECRET:c2VjcmV0by1kZS1kZXNhcnJvbGxvLWVzdGlsby10aWVuZGEtMjAyNi1jYW1iaWFsby1lbi1wcm9kdWNjaW9u}
     expiracion-minutos: ${JWT_EXPIRACION_MINUTOS:10080}
   tienda:

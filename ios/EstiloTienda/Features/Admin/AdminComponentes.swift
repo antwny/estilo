@@ -1,6 +1,5 @@
 import SwiftUI
 
-// MARK: - Piezas compartidas del panel
 
 struct AdminTarjetaMetrica: View {
     let icono: String
