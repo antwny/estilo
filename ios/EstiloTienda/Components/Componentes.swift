@@ -9,8 +9,7 @@ struct ImagenRemota: View {
     }
 
     var body: some View {
-        // Color.clear toma el tamaño disponible del contenedor: así la imagen
-        // (scaledToFill) no impone su ancho intrínseco y el layout no se desborda.
+
         Color.clear
             .overlay {
                 AsyncImage(url: urlReal, transaction: Transaction(animation: .easeInOut(duration: 0.25))) { fase in

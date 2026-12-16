@@ -1,8 +1,8 @@
 ESTILO TIENDA · GUÍA DE ARRANQUE EN ESTA MAC
 ============================================
 
-Ruta del proyecto:   /ruta/al/proyecto (ajustar según la instalación)
-Última verificación: 12 de diciembre de 2026
+Ruta del proyecto:   /Users/damii/Downloads/estilo-main
+Última verificación: 15 de diciembre de 2026
 
 Esta guía explica cómo está levantado el proyecto en esta Mac y cómo volver a
 arrancarlo después de reiniciar. El README.md contiene la descripción funcional,
@@ -30,13 +30,13 @@ COMANDOS RÁPIDOS
 Si ya conocés el proyecto, esto es todo lo necesario después de reiniciar:
 
     brew services start mysql@8.4
-    cd /ruta/al/proyecto
+    cd /Users/damii/Downloads/estilo-main
     export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
     mvn -f backend/pom.xml spring-boot:run
 
 En otra terminal:
 
-    cd /ruta/al/proyecto/ios
+    cd /Users/damii/Downloads/estilo-main/ios
     xcodegen generate
     open EstiloTienda.xcodeproj
 
@@ -84,7 +84,7 @@ API. No hace falta importar ningún SQL manualmente.
 ----------------
 Abrí una terminal en la raíz del proyecto y dejá el proceso en ejecución:
 
-    cd /ruta/al/proyecto
+    cd /Users/damii/Downloads/estilo-main
     export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
     mvn -f backend/pom.xml spring-boot:run
 
@@ -116,7 +116,7 @@ Los valores por defecto están en backend/src/main/resources/application.yml.
 ----------
 El proyecto ya está generado. Para abrirlo:
 
-    cd /ruta/al/proyecto/ios
+    cd /Users/damii/Downloads/estilo-main/ios
     xcodegen generate
     open EstiloTienda.xcodeproj
 
@@ -182,7 +182,7 @@ administración aparece como pestaña "Panel" solo con la cuenta ADMIN.
 --------
 Los tests usan H2 en memoria: no necesitan MySQL ni la API encendida.
 
-    cd /ruta/al/proyecto
+    cd /Users/damii/Downloads/estilo-main
     export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
     mvn -f backend/pom.xml test
 

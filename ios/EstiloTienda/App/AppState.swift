@@ -51,7 +51,6 @@ final class AppState {
         }
     }
 
-    // MARK: - Sesión
 
     func restaurarSesion() async {
         defer { cargandoSesion = false }
@@ -66,7 +65,7 @@ final class AppState {
         } catch let error as APIError where error.esNoAutorizado {
             cerrarSesion()
         } catch {
-            // Sin conexión: mantenemos la sesión cacheada.
+
         }
     }
 
@@ -133,7 +132,6 @@ final class AppState {
         UserDefaults.standard.set(datos, forKey: claveUsuario)
     }
 
-    // MARK: - Indicadores
 
     func refrescarIndicadores() async {
         guard autenticado else {
@@ -165,7 +163,7 @@ final class AppState {
             let respuesta = try await APIClient.shared.alternarFavorito(productoId: productoId)
             actualizarFavoritos(respuesta)
         } catch {
-            // Se puede reintentar tocando nuevamente el corazón.
+
         }
     }
 }
