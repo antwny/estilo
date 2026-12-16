@@ -1,0 +1,246 @@
+ESTILO TIENDA · GUÍA DE ARRANQUE EN ESTA MAC
+============================================
+
+Ruta del proyecto:   /Users/damii/Downloads/estilo-main
+Última verificación: 15 de diciembre de 2026
+
+Esta guía explica cómo está levantado el proyecto en esta Mac y cómo volver a
+arrancarlo después de reiniciar. El README.md contiene la descripción funcional,
+las rutas de la API y el detalle de la app iOS.
+
+
+ESTADO ACTUAL (ya configurado y probado)
+----------------------------------------
+[OK] Java 21 (Homebrew) y Maven 3.10.1
+[OK] MySQL 8.4 (Homebrew) como servicio activo
+[OK] Base de datos estilo_tienda con las migraciones V1, V2 y V3 aplicadas
+[OK] API Spring Boot corriendo en http://localhost:8080/api
+[OK] Swagger UI en http://localhost:8080/swagger-ui.html
+[OK] Xcode 26.3 y simulador iOS 26.3 (iPhone 16e)
+[OK] XcodeGen 2.47.0
+[OK] App EstiloTienda compilada, instalada y abierta en el simulador
+
+La API y la app están funcionando ahora. Para retomarlas después de reiniciar
+la Mac, seguí los pasos 1 a 3. Los pasos 4 en adelante son de verificación,
+pruebas y mantenimiento.
+
+
+COMANDOS RÁPIDOS
+----------------
+Si ya conocés el proyecto, esto es todo lo necesario después de reiniciar:
+
+    brew services start mysql@8.4
+    cd /Users/damii/Downloads/estilo-main
+    export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+    mvn -f backend/pom.xml spring-boot:run
+
+En otra terminal:
+
+    cd /Users/damii/Downloads/estilo-main/ios
+    xcodegen generate
+    open EstiloTienda.xcodeproj
+
+Elegí el simulador iPhone 16e, el esquema EstiloTienda y pulsá Run (⌘R).
+
+
+1. BASE DE DATOS (MySQL)
+------------------------
+El servicio de MySQL ya está instalado y arranca solo al iniciar sesión. Para
+comprobarlo o arrancarlo manualmente:
+
+    brew services list | grep mysql
+    brew services start mysql@8.4
+    /opt/homebrew/opt/mysql@8.4/bin/mysqladmin -u root ping
+
+MySQL 8.4 es "keg-only", por eso los comandos no están en el PATH. Podés usar
+la ruta completa o agregarla a la terminal actual:
+
+    export PATH="/opt/homebrew/opt/mysql@8.4/bin:$PATH"
+    mysql -u estilo -pestilo123 estilo_tienda
+
+Credenciales locales:
+
+    Base de datos: estilo_tienda
+    Usuario:       estilo
+    Contraseña:    estilo123
+    Host:          localhost:3306
+
+La base, el usuario y las tablas ya fueron creados. Si algún día reinstalás
+MySQL desde cero, ejecutá esto una sola vez:
+
+    mysql -u root <<'SQL'
+    CREATE DATABASE estilo_tienda CHARACTER SET utf8mb4
+      COLLATE utf8mb4_unicode_ci;
+    CREATE USER 'estilo'@'localhost' IDENTIFIED BY 'estilo123';
+    GRANT ALL PRIVILEGES ON estilo_tienda.* TO 'estilo'@'localhost';
+    FLUSH PRIVILEGES;
+    SQL
+
+Flyway crea las tablas y carga los 21 productos en el primer arranque de la
+API. No hace falta importar ningún SQL manualmente.
+
+
+2. API (BACKEND)
+----------------
+Abrí una terminal en la raíz del proyecto y dejá el proceso en ejecución:
+
+    cd /Users/damii/Downloads/estilo-main
+    export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+    mvn -f backend/pom.xml spring-boot:run
+
+El export de JAVA_HOME es importante: Maven usa Java 27 por defecto y el
+proyecto está hecho para Java 21. No abras dos instancias: la segunda fallará
+porque el puerto 8080 ya está ocupado.
+
+Cuando veas "Started EstiloTiendaApplication", la API está lista:
+
+    API:        http://localhost:8080/api
+    Swagger UI: http://localhost:8080/swagger-ui.html
+    OpenAPI:    http://localhost:8080/v3/api-docs
+
+Comprobación rápida:
+
+    curl http://localhost:8080/api/categorias
+
+Configuración opcional (variables de entorno):
+
+    PORT=8081                  # cambiar el puerto de la API
+    DB_URL, DB_USER, DB_PASSWORD
+    JWT_SECRET                 # obligatorio de cambiar en producción
+    COSTO_ENVIO, ENVIO_GRATIS_DESDE, CORS_ORIGENES
+
+Los valores por defecto están en backend/src/main/resources/application.yml.
+
+
+3. APP iOS
+----------
+El proyecto ya está generado. Para abrirlo:
+
+    cd /Users/damii/Downloads/estilo-main/ios
+    xcodegen generate
+    open EstiloTienda.xcodeproj
+
+En Xcode:
+
+    1. Esquema: EstiloTienda
+    2. Destino: un simulador de iPhone (por ejemplo, iPhone 16e)
+    3. Pulsá Run (⌘R)
+
+El simulador usa http://localhost:8080/api, así que la API debe estar corriendo.
+La app guarda la sesión en el Keychain: si ya iniciaste sesión, te recibe
+directamente en el inicio.
+
+Si modificás ios/project.yml, volvé a ejecutar xcodegen generate.
+
+IMPORTANTE · Xcode y las herramientas de línea de comandos
+Esta Mac tiene Xcode 26.3 en /Applications/Xcode.app, pero xcode-select apunta
+a CommandLineTools. Eso hace que xcodebuild y simctl fallen desde la terminal.
+Solución permanente (pide la contraseña de la Mac, una sola vez):
+
+    sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+
+Solución temporal solo para la terminal actual:
+
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+
+También podés elegirlo desde Xcode > Settings > Locations > Command Line Tools.
+
+Para un iPhone físico, configurá API_BASE_URL con la IP local de la Mac y
+habilitá esa IP en ATS. Los detalles están en la sección "App iOS" del README.md.
+
+
+4. COMPROBAR QUE TODO FUNCIONA
+------------------------------
+Con la API y MySQL activos:
+
+    curl -s -o /dev/null -w '%{http_code}\n' http://localhost:8080/api/categorias
+    # Debe responder 200
+
+    curl -s -X POST http://localhost:8080/api/auth/login \
+      -H 'Content-Type: application/json' \
+      -d '{"email":"lucia@demo.com","contrasena":"Demo123!"}'
+    # Debe devolver un token JWT y los datos de Lucía
+
+En el simulador, la app debe mostrar el catálogo y permitir iniciar sesión.
+El campo de la API se llama "email" (no "correo").
+
+
+5. CUENTAS DE PRUEBA
+--------------------
+    Rol          Correo                     Contraseña
+    -----------  -------------------------  ----------
+    Usuaria      lucia@demo.com             Demo123!
+    Usuaria      sofia@demo.com             Demo123!
+    Usuario      martin@demo.com            Demo123!
+    Administrador admin@estilotienda.com    Admin123!
+
+La cuenta de Lucía incluye favoritos y dos direcciones de ejemplo. El panel de
+administración aparece como pestaña "Panel" solo con la cuenta ADMIN.
+
+
+6. TESTS
+--------
+Los tests usan H2 en memoria: no necesitan MySQL ni la API encendida.
+
+    cd /Users/damii/Downloads/estilo-main
+    export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+    mvn -f backend/pom.xml test
+
+Resultado esperado: BUILD SUCCESS, 2 tests, 0 fallos.
+
+
+7. DETENER TODO
+---------------
+    API:        Ctrl+C en la terminal donde corre Maven
+                o: lsof -ti tcp:8080 | xargs kill
+
+    MySQL:      brew services stop mysql@8.4
+
+    Simulador:  cerrar la app o apagar el simulador desde Xcode
+                o: xcrun simctl shutdown booted
+
+Para volver a arrancar: seguí los pasos 1, 2 y 3. La base conserva los datos
+entre reinicios; no se borra al detener el servicio.
+
+
+8. PROBLEMAS FRECUENTES
+-----------------------
+"Unable to locate a Java Runtime" o Maven usa Java 27:
+    export JAVA_HOME=/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home
+
+"xcodebuild requires Xcode" o "unable to find utility simctl":
+    sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+    # alternativa temporal:
+    export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
+
+"mysql: command not found":
+    Usá /opt/homebrew/opt/mysql@8.4/bin/mysql o agregá esa carpeta al PATH.
+
+Puerto 3306 ocupado (otro MySQL):
+    lsof -nP -iTCP:3306 -sTCP:LISTEN
+    brew services stop mysql@8.4   # si el que molesta es el de Homebrew
+    # o cambiá el puerto y ajustá DB_URL
+
+Puerto 8080 ocupado:
+    lsof -nP -iTCP:8080 -sTCP:LISTEN
+    lsof -ti tcp:8080 | xargs kill
+    # o arrancá con PORT=8081 y actualizá API_BASE_URL en ios/project.yml
+
+La app no conecta:
+    Verificá que curl responda en localhost:8080. En el simulador, localhost
+    es la Mac. En un iPhone físico, usá la IP de la Mac y revisá ATS/HTTPS.
+
+La app muestra una sesión vieja:
+    Cerrá sesión desde Perfil, o desinstalá la app del simulador y volvé a
+    instalarla para limpiar el Keychain del simulador.
+
+Xcode no encuentra un simulador:
+    Xcode > Settings > Platforms e instalá el runtime de iOS.
+
+
+9. REFERENCIAS
+--------------
+    README.md                 Descripción, API completa y pantallas
+    backend/pom.xml           Dependencias y versión de Java
+    backend/docker-compose.yml  Alternativa con Docker (no instalado en esta Mac)
+    ios/project.yml           Configuración de XcodeGen y API_BASE_URL
