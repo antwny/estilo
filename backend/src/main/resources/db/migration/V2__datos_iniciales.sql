@@ -1,8 +1,4 @@
--- ============================================================
---  Estilo Tienda · Datos iniciales
---  Catálogo de ropa: Mujer, Hombre e Infantil.
---  Usuarios demo (contraseñas indicadas en el README).
--- ============================================================
+
 
 INSERT INTO usuarios (nombre, apellido, email, contrasena_hash, telefono, rol, activo, fecha_creacion, fecha_actualizacion) VALUES
 ('Ana', 'Gómez', 'admin@estilotienda.com', '$2y$10$j7LjqbkIA4U/hEKJL/7M2OFMqSJTiYPodwxrVDRYg0dO.hlL8fGjS', '+51 987 654 100', 'ADMIN', TRUE, NOW(), NOW()),
