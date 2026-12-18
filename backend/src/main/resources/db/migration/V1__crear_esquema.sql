@@ -1,7 +1,4 @@
--- ============================================================
---  Estilo Tienda · Esquema de base de datos (MySQL 8 / H2)
---  Nombres de tablas y columnas en español.
--- ============================================================
+
 
 CREATE TABLE usuarios (
     id BIGINT AUTO_INCREMENT PRIMARY KEY,

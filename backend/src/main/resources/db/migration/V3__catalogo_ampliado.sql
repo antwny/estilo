@@ -1,9 +1,4 @@
--- ============================================================
---  Estilo Tienda · Catálogo ampliado y lenguaje neutro
---  Dos prendas nuevas por categoría con imágenes verificadas.
---  También se ajustan nombres y textos heredados al español
---  neutro / peruano (camiseta, sudadera, casaca, talla, corte).
--- ============================================================
+
 
 UPDATE categorias
 SET descripcion = 'Prendas con estilo para todos los días, con materiales nobles y cortes cuidados.'
